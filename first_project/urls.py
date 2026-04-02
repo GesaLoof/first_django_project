@@ -16,8 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.shortcuts import redirect
+
+# just to show how redirect works, not usually good practice to have a redirect in the root url
+def redirect_to_tech_gadgets(request):
+    return redirect('/tech_gadgets/')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('tech_gadgets/', include('tech_gadgets.urls')),
+    path('', redirect_to_tech_gadgets)
 ]

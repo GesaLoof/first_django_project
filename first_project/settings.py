@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-5h5w1tx*##0s$d)r(kz9=5dwq3=!9w@fiwcchcc5fm@u=55e@s
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
 
 # Application definition
@@ -37,6 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'corsheaders',
+    'tech_gadgets',
 ]
 
 MIDDLEWARE = [
@@ -44,7 +46,7 @@ MIDDLEWARE = [
   'django.middleware.common.CommonMiddleware',
   'django.middleware.security.SecurityMiddleware',
   'django.contrib.sessions.middleware.SessionMiddleware',
-  # 'django.middleware.csrf.CsrfViewMiddleware',
+  'django.middleware.csrf.CsrfViewMiddleware',
   'django.contrib.auth.middleware.AuthenticationMiddleware',
   'django.contrib.messages.middleware.MessageMiddleware',
   'django.middleware.clickjacking.XFrameOptionsMiddleware',
@@ -69,7 +71,9 @@ ROOT_URLCONF = 'first_project.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'first_project/templates/',
+                 BASE_DIR / 'tech_gadgets/templates/',
+                 BASE_DIR / 'tech_gadgets/static'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
